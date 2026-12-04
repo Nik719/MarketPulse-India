@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xbrli:xbrl xmlns:xbrli="http://www.xbrl.org/2003/instance"
+  xmlns:in-capmkt="http://www.sebi.gov.in/xbrl/2023-12-31/in-capmkt"
+  xmlns:xbrldi="http://xbrl.org/2006/xbrldi"
+  xmlns:iso4217="http://www.xbrl.org/2003/iso4217"
+  xmlns:link="http://www.xbrl.org/2003/linkbase"
+  xmlns:xlink="http://www.w3.org/1999/xlink">
+<xbrli:context id="OneD"><xbrli:entity><xbrli:identifier scheme="http://www.nseindia.com">RELIANCE</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:startDate>2024-07-01</xbrli:startDate><xbrli:endDate>2024-09-30</xbrli:endDate></xbrli:period></xbrli:context>
+<xbrli:context id="FourD"><xbrli:entity><xbrli:identifier scheme="http://www.nseindia.com">RELIANCE</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:startDate>2024-04-01</xbrli:startDate><xbrli:endDate>2024-09-30</xbrli:endDate></xbrli:period></xbrli:context>
+<xbrli:context id="OneI"><xbrli:entity><xbrli:identifier scheme="http://www.nseindia.com">RELIANCE</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:instant>2024-09-30</xbrli:instant></xbrli:period></xbrli:context>
+<xbrli:context id="OneD_Seg1"><xbrli:entity><xbrli:identifier scheme="http://www.nseindia.com">RELIANCE</xbrli:identifier><xbrli:segment><xbrldi:explicitMember dimension="in-capmkt:SegmentsAxis">in-capmkt:Segment1Member</xbrldi:explicitMember></xbrli:segment></xbrli:entity><xbrli:period><xbrli:startDate>2024-07-01</xbrli:startDate><xbrli:endDate>2024-09-30</xbrli:endDate></xbrli:period></xbrli:context>
+<xbrli:unit id="INR"><xbrli:measure>iso4217:INR</xbrli:measure></xbrli:unit>
+<xbrli:unit id="INRPerShare"><xbrli:divide><xbrli:unitNumerator><xbrli:measure>iso4217:INR</xbrli:measure></xbrli:unitNumerator><xbrli:unitDenominator><xbrli:measure>xbrli:shares</xbrli:measure></xbrli:unitDenominator></xbrli:divide></xbrli:unit>
+<in-capmkt:Symbol contextRef="OneI">RELIANCE</in-capmkt:Symbol>
+<in-capmkt:NameOfTheCompany contextRef="OneI">Reliance Industries Limited</in-capmkt:NameOfTheCompany>
+<in-capmkt:DateOfStartOfReportingPeriod contextRef="OneD">2024-07-01</in-capmkt:DateOfStartOfReportingPeriod>
+<in-capmkt:DateOfEndOfReportingPeriod contextRef="OneD">2024-09-30</in-capmkt:DateOfEndOfReportingPeriod>
+<in-capmkt:NatureOfReportStandaloneConsolidated contextRef="OneD">Consolidated</in-capmkt:NatureOfReportStandaloneConsolidated>
+<in-capmkt:WhetherResultsAreAuditedOrUnaudited contextRef="OneD">Unaudited</in-capmkt:WhetherResultsAreAuditedOrUnaudited>
+<in-capmkt:RevenueFromOperations contextRef="OneD" unitRef="INR" decimals="-5">2393389200000</in-capmkt:RevenueFromOperations>
+<in-capmkt:RevenueFromOperations contextRef="FourD" unitRef="INR" decimals="-5">4786778400000</in-capmkt:RevenueFromOperations>
+<in-capmkt:RevenueFromOperations contextRef="OneD_Seg1" unitRef="INR" decimals="-5">957355680000</in-capmkt:RevenueFromOperations>
+<in-capmkt:ProfitLossForPeriod contextRef="OneD" unitRef="INR" decimals="-5">191471100000</in-capmkt:ProfitLossForPeriod>
+<in-capmkt:ProfitOrLossAttributableToOwnersOfParent contextRef="OneD" unitRef="INR" decimals="-5">187641678000</in-capmkt:ProfitOrLossAttributableToOwnersOfParent>
+<in-capmkt:BorrowingsNoncurrent contextRef="OneI" unitRef="INR" decimals="-5">718016760000</in-capmkt:BorrowingsNoncurrent>
+<in-capmkt:BorrowingsCurrent contextRef="OneI" unitRef="INR" decimals="-5">239338920000</in-capmkt:BorrowingsCurrent>
+<in-capmkt:BasicEarningsLossPerShareFromContinuingAndDiscontinuedOperations contextRef="OneD" unitRef="INRPerShare" decimals="2">28.28</in-capmkt:BasicEarningsLossPerShareFromContinuingAndDiscontinuedOperations>
+<in-capmkt:DilutedEarningsLossPerShareFromContinuingAndDiscontinuedOperations contextRef="OneD" unitRef="INRPerShare" decimals="2">28.14</in-capmkt:DilutedEarningsLossPerShareFromContinuingAndDiscontinuedOperations>
+<in-capmkt:PaidUpValueOfEquityShareCapital contextRef="OneI" unitRef="INR" decimals="-5">67700000000</in-capmkt:PaidUpValueOfEquityShareCapital>
+<in-capmkt:FaceValueOfEquityShareCapital contextRef="OneI" unitRef="INR" decimals="0">10</in-capmkt:FaceValueOfEquityShareCapital>
+</xbrli:xbrl>

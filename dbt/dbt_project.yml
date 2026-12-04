@@ -1,0 +1,46 @@
+name: marketpulse
+version: "0.1.0"
+config-version: 2
+profile: marketpulse
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+analysis-paths: ["analyses"]
+target-path: target
+clean-targets: [target, dbt_packages]
+
+vars:
+  # dim_date range
+  calendar_start: "2023-01-01"
+  calendar_end: "2027-12-31"
+  # Pipeline 1 quality rule: a complete NSE trading day has > 1,500 equity symbols.
+  # CI overrides this because the fixture files are small.
+  min_equity_symbols_per_day: 1500
+  # fct_daily_prices reprocesses this many days on each incremental run (late or restated files)
+  price_lookback_days: 5
+
+models:
+  marketpulse:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+
+seeds:
+  marketpulse:
+    +schema: staging
+    nifty50_companies:
+      +column_types:
+        nifty_member_from: date
+        nifty_member_to: date
+    nse_holidays:
+      +column_types:
+        holiday_date: date
+    symbol_changes:
+      +column_types:
+        effective_date: date

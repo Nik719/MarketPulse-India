@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_prices
+    description: Cleaned NSE equity (series EQ) prices, one row per symbol per trade date.
+    columns:
+      - name: trade_date
+        data_tests: [not_null]
+      - name: symbol
+        description: Current NSE symbol (old symbols are mapped through the symbol_changes seed).
+        data_tests: [not_null]
+      - name: close_price
+        data_tests: [not_null]
+      - name: volume
+        data_tests: [not_null]
+      - name: series
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [EQ]
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [trade_date, symbol]
+
+  - name: stg_nifty50_companies
+    description: Nifty 50 constituents since January 2023 with sector and membership dates.
+    columns:
+      - name: symbol
+        data_tests: [unique, not_null]
+      - name: sector
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('nifty_sectors')
+                field: sector_name

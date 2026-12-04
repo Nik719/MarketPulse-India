@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: fct_quarterly_financials
+    description: >
+      Company per fiscal quarter (April-March fiscal year). Latest filing version,
+      consolidated by default, standalone when no consolidated filing exists. Amounts in INR.
+    columns:
+      - name: company_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_company')
+                field: company_key
+      - name: fiscal_quarter
+        data_tests: [not_null]
+      - name: basis
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [consolidated, standalone]
+      - name: source
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [xbrl, pdf]
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [company_key, fiscal_quarter]
+
+  - name: mart_top_growers
+    description: Year-on-year revenue and profit growth per company per quarter, ranked within each quarter.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [company_key, fiscal_quarter]
+
+  - name: mart_valuation
+    description: Daily P/E = close / trailing-twelve-month EPS, without look-ahead.
+    columns:
+      - name: pe_ratio
+        description: Null when TTM EPS is zero or negative.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [date_key, company_key]

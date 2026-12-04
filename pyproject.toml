@@ -1,0 +1,18 @@
+[project]
+name = "marketpulse-india"
+version = "0.1.0"
+description = "Data platform for India's Nifty 50 companies and economy: Airflow, BigQuery, dbt, Kafka."
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["dbt/target", "dbt/dbt_packages", "logs", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]

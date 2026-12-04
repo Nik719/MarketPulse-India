@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Calendar days with NSE trading-day flags and Indian fiscal periods (April to March).
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+      - name: date
+        data_tests: [unique, not_null]
+      - name: is_trading_day
+        data_tests: [not_null]
+      - name: fiscal_quarter
+        data_tests: [not_null]
+
+  - name: dim_sector
+    columns:
+      - name: sector_key
+        data_tests: [unique, not_null]
+      - name: sector_name
+        data_tests: [unique, not_null]
+
+  - name: dim_company
+    description: Nifty 50 companies (one version each for now; SCD Type 2 arrives with Pipeline 3).
+    columns:
+      - name: company_key
+        data_tests: [unique, not_null]
+      - name: symbol
+        data_tests: [not_null]
+      - name: sector_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_sector')
+                field: sector_key
+      - name: is_current
+        data_tests: [not_null]
+
+  - name: fct_daily_prices
+    description: >
+      Daily OHLCV per company per trading day. Partitioned by trade_date and clustered
+      by company_key on BigQuery.
+    columns:
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: company_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_company')
+                field: company_key
+      - name: close
+        data_tests: [not_null]
+      - name: volume
+        data_tests: [not_null]
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [date_key, company_key]

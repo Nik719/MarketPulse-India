@@ -1,0 +1,28 @@
+# dbt looks for this file because commands run with --profiles-dir dbt (or DBT_PROFILES_DIR).
+# Targets:
+#   prod  - BigQuery (datasets raw / staging / marts)
+#   local - DuckDB file, for offline development without GCP
+#   ci    - DuckDB file built from fixture data in GitHub Actions
+marketpulse:
+  target: "{{ env_var('DBT_TARGET', 'local') }}"
+  outputs:
+    prod:
+      type: bigquery
+      method: "{{ env_var('BQ_AUTH_METHOD', 'service-account') }}"
+      keyfile: "{{ env_var('GOOGLE_APPLICATION_CREDENTIALS', '') }}"
+      project: "{{ env_var('GCP_PROJECT_ID', 'set-GCP_PROJECT_ID') }}"
+      dataset: staging
+      location: "{{ env_var('BQ_LOCATION', 'asia-south1') }}"
+      threads: 4
+      job_execution_timeout_seconds: 600
+      maximum_bytes_billed: "{{ env_var('BQ_MAX_BYTES_BILLED', '5000000000') | int }}"
+    local:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', '../data/marketpulse.duckdb') }}"
+      schema: staging
+      threads: 4
+    ci:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', '../data/ci.duckdb') }}"
+      schema: staging
+      threads: 4

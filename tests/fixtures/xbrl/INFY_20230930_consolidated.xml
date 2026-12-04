@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xbrli:xbrl xmlns:xbrli="http://www.xbrl.org/2003/instance"
+  xmlns:in-capmkt="http://www.sebi.gov.in/xbrl/2023-12-31/in-capmkt"
+  xmlns:xbrldi="http://xbrl.org/2006/xbrldi"
+  xmlns:iso4217="http://www.xbrl.org/2003/iso4217"
+  xmlns:link="http://www.xbrl.org/2003/linkbase"
+  xmlns:xlink="http://www.w3.org/1999/xlink">
+<xbrli:context id="OneD"><xbrli:entity><xbrli:identifier scheme="http://www.nseindia.com">INFY</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:startDate>2023-07-01</xbrli:startDate><xbrli:endDate>2023-09-30</xbrli:endDate></xbrli:period></xbrli:context>
+<xbrli:context id="FourD"><xbrli:entity><xbrli:identifier scheme="http://www.nseindia.com">INFY</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:startDate>2023-04-01</xbrli:startDate><xbrli:endDate>2023-09-30</xbrli:endDate></xbrli:period></xbrli:context>
+<xbrli:context id="OneI"><xbrli:entity><xbrli:identifier scheme="http://www.nseindia.com">INFY</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:instant>2023-09-30</xbrli:instant></xbrli:period></xbrli:context>
+<xbrli:context id="OneD_Seg1"><xbrli:entity><xbrli:identifier scheme="http://www.nseindia.com">INFY</xbrli:identifier><xbrli:segment><xbrldi:explicitMember dimension="in-capmkt:SegmentsAxis">in-capmkt:Segment1Member</xbrldi:explicitMember></xbrli:segment></xbrli:entity><xbrli:period><xbrli:startDate>2023-07-01</xbrli:startDate><xbrli:endDate>2023-09-30</xbrli:endDate></xbrli:period></xbrli:context>
+<xbrli:unit id="INR"><xbrli:measure>iso4217:INR</xbrli:measure></xbrli:unit>
+<xbrli:unit id="INRPerShare"><xbrli:divide><xbrli:unitNumerator><xbrli:measure>iso4217:INR</xbrli:measure></xbrli:unitNumerator><xbrli:unitDenominator><xbrli:measure>xbrli:shares</xbrli:measure></xbrli:unitDenominator></xbrli:divide></xbrli:unit>
+<in-capmkt:Symbol contextRef="OneI">INFY</in-capmkt:Symbol>
+<in-capmkt:NameOfTheCompany contextRef="OneI">Infosys Limited</in-capmkt:NameOfTheCompany>
+<in-capmkt:DateOfStartOfReportingPeriod contextRef="OneD">2023-07-01</in-capmkt:DateOfStartOfReportingPeriod>
+<in-capmkt:DateOfEndOfReportingPeriod contextRef="OneD">2023-09-30</in-capmkt:DateOfEndOfReportingPeriod>
+<in-capmkt:NatureOfReportStandaloneConsolidated contextRef="OneD">Consolidated</in-capmkt:NatureOfReportStandaloneConsolidated>
+<in-capmkt:WhetherResultsAreAuditedOrUnaudited contextRef="OneD">Unaudited</in-capmkt:WhetherResultsAreAuditedOrUnaudited>
+<in-capmkt:RevenueFromOperations contextRef="OneD" unitRef="INR" decimals="-5">380000000000</in-capmkt:RevenueFromOperations>
+<in-capmkt:RevenueFromOperations contextRef="FourD" unitRef="INR" decimals="-5">760000000000</in-capmkt:RevenueFromOperations>
+<in-capmkt:RevenueFromOperations contextRef="OneD_Seg1" unitRef="INR" decimals="-5">152000000000</in-capmkt:RevenueFromOperations>
+<in-capmkt:ProfitLossForPeriod contextRef="OneD" unitRef="INR" decimals="-5">64600000000</in-capmkt:ProfitLossForPeriod>
+<in-capmkt:ProfitOrLossAttributableToOwnersOfParent contextRef="OneD" unitRef="INR" decimals="-5">63308000000</in-capmkt:ProfitOrLossAttributableToOwnersOfParent>
+<in-capmkt:BorrowingsNoncurrent contextRef="OneI" unitRef="INR" decimals="-5">114000000000</in-capmkt:BorrowingsNoncurrent>
+<in-capmkt:BorrowingsCurrent contextRef="OneI" unitRef="INR" decimals="-5">38000000000</in-capmkt:BorrowingsCurrent>
+<in-capmkt:BasicEarningsLossPerShareFromContinuingAndDiscontinuedOperations contextRef="OneD" unitRef="INRPerShare" decimals="2">15.57</in-capmkt:BasicEarningsLossPerShareFromContinuingAndDiscontinuedOperations>
+<in-capmkt:DilutedEarningsLossPerShareFromContinuingAndDiscontinuedOperations contextRef="OneD" unitRef="INRPerShare" decimals="2">15.49</in-capmkt:DilutedEarningsLossPerShareFromContinuingAndDiscontinuedOperations>
+<in-capmkt:PaidUpValueOfEquityShareCapital contextRef="OneI" unitRef="INR" decimals="-5">20750000000</in-capmkt:PaidUpValueOfEquityShareCapital>
+<in-capmkt:FaceValueOfEquityShareCapital contextRef="OneI" unitRef="INR" decimals="0">5</in-capmkt:FaceValueOfEquityShareCapital>
+</xbrli:xbrl>

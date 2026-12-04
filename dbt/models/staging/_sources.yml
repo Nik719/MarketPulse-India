@@ -1,0 +1,41 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Source-shaped tables loaded by the extractors (dataset `raw`).
+    schema: "{{ var('raw_schema', 'raw') }}"
+    tables:
+      - name: nse_bhavcopy
+        description: >
+          NSE CM-UDiFF Common Bhavcopy, one row per instrument per trade date, all
+          source columns as strings. Partitioned by trade_date, clustered by TckrSymb.
+          Loaded by extractors/nse_bhavcopy.py, which replaces one date per run.
+        loaded_at_field: _loaded_at
+        freshness:
+          warn_after: {count: 30, period: hour}
+          error_after: {count: 4, period: day}
+        columns:
+          - name: trade_date
+            data_tests: [not_null]
+          - name: TckrSymb
+            data_tests: [not_null]
+          - name: _source_format
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: [udiff, legacy]
+      - name: pipeline_runs
+        description: One row per extractor run (monitoring).
+      - name: financial_results
+        description: >
+          One row per parsed result filing (XBRL or PDF), keyed by the file's SHA-256.
+          Loaded by extractors/financial_results.py from the financials inbox.
+        loaded_at_field: _loaded_at
+        columns:
+          - name: file_sha256
+            data_tests: [unique, not_null]
+          - name: source
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: [xbrl, pdf]

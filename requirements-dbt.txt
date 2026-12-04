@@ -1,0 +1,4 @@
+# dbt runs in its own virtualenv inside the Airflow image to avoid dependency clashes.
+dbt-core>=1.10,<2
+dbt-bigquery>=1.10,<2
+dbt-duckdb>=1.10,<2
