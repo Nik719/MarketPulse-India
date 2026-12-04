@@ -381,7 +381,7 @@ All project docs are in [docs/](docs/README.md):
 |---|---|---|
 | 1. Daily market prices | Built, tested on fixture data | [pipeline-1-prices.md](docs/pipeline-1-prices.md) |
 | 2. Quarterly financials | Built, tested on fixture XBRL; real filings pending | [pipeline-2-financials.md](docs/pipeline-2-financials.md) |
-| 3. Corporate actions | Planned | [pipeline-3-corporate-actions.md](docs/pipeline-3-corporate-actions.md) |
+| 3. Corporate actions | Built (verified on sample data) | [pipeline-3-corporate-actions.md](docs/pipeline-3-corporate-actions.md) |
 | 4. News and sentiment | Planned | [pipeline-4-news-sentiment.md](docs/pipeline-4-news-sentiment.md) |
 | 5. Macro indicators | Planned | [pipeline-5-macro.md](docs/pipeline-5-macro.md) |
 

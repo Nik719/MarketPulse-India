@@ -24,15 +24,16 @@ with prices as (
 ),
 
 companies as (
-    select company_key, symbol, nifty_member_from, nifty_member_to, valid_from, valid_to
+    select company_key, company_id, symbol, nifty_member_from, nifty_member_to, valid_from, valid_to
     from {{ ref('dim_company') }}
 )
 
 select
     {{ date_key('p.trade_date') }}                     as date_key,
     c.company_key,
+    c.company_id,
     p.trade_date,
-    p.symbol,
+    c.symbol,
     p.open_price                                       as open,
     p.high_price                                       as high,
     p.low_price                                        as low,
@@ -49,6 +50,6 @@ select
     p.loaded_at
 from prices as p
 inner join companies as c
-    on p.symbol = c.symbol
+    on p.company_id = c.company_id
    and p.trade_date >= c.valid_from
    and p.trade_date < c.valid_to

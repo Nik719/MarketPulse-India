@@ -20,7 +20,7 @@ dates as (
 ),
 
 companies as (
-    select company_key, symbol, valid_from, valid_to from {{ ref('dim_company') }}
+    select company_key, company_id, symbol, valid_from, valid_to from {{ ref('dim_company') }}
 )
 
 select
@@ -57,7 +57,7 @@ select
 from preferred as p
 inner join dates as d on p.period_end = d.date
 inner join companies as c
-    on p.symbol = c.symbol
+    on p.symbol = c.company_id
    and p.period_end >= c.valid_from
    and p.period_end < c.valid_to
 where p.basis_rank = 1

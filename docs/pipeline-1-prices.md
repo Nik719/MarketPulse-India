@@ -31,7 +31,7 @@ NSE bhavcopy zip ──► raw/prices/date=YYYY-MM-DD/ (GCS or ./data/lake)
 - **Raw stays raw.** Every source column is loaded as a string; typing happens in `stg_prices`.
 - **Cost.** `raw.nse_bhavcopy` and `fct_daily_prices` are partitioned by date and clustered by symbol / company_key. dbt has a `maximum_bytes_billed` cap.
 - **Incremental fact.** `fct_daily_prices` reprocesses the last 5 days on each run (`price_lookback_days`), so late or corrected files replace their dates. BigQuery uses `insert_overwrite` on partitions.
-- **Symbol changes.** `stg_prices` maps old symbols to current ones (ZOMATO → ETERNAL, TATAMOTORS → TMPV) through `seeds/symbol_changes.csv`. Pipeline 3 replaces this with NSE's symbol-change file and SCD Type 2 history.
+- **Symbol changes.** `stg_prices` maps old symbols to current ones (ZOMATO → ETERNAL, TATAMOTORS → TMPV) through `seeds/symbol_changes.csv`. Pipeline 3 adds NSE's symbol-change file (`stg_symbol_changes`, NSE wins over the seed) and SCD Type 2 history in `dim_company`.
 - **Trading-day flag.** Inside the loaded range a day is a trading day when prices exist; outside it, the NSE holiday calendar decides.
 
 ## Data-quality checks

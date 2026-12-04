@@ -252,3 +252,30 @@ def existing_keys(table: str, key: str, settings: Settings | None = None) -> set
         return set()
     finally:
         con.close()
+
+
+def ensure_table(
+    table: str,
+    schema: list[tuple[str, str]],
+    cluster_fields: list[str] | None = None,
+    settings: Settings | None = None,
+) -> None:
+    """Create an empty raw table if it does not exist, so dbt can read it before the first load."""
+    settings = settings or get_settings()
+    if settings.warehouse_backend == "bigquery":
+        from google.cloud import bigquery
+
+        client = bigquery.Client(project=settings.gcp_project, location=settings.bq_location)
+        target = bigquery.Table(
+            f"{settings.gcp_project}.{settings.raw_dataset}.{table}",
+            schema=[bigquery.SchemaField(n, BQ_TYPES[t]) for n, t in schema],
+        )
+        target.clustering_fields = cluster_fields
+        client.create_table(target, exists_ok=True)
+        return
+    con = duckdb_connect(settings)
+    try:
+        cols = ", ".join(f'"{n}" {DUCK_TYPES[t]}' for n, t in schema)
+        con.execute(f"create table if not exists {settings.raw_dataset}.{table} ({cols})")
+    finally:
+        con.close()

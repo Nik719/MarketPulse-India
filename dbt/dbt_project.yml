@@ -44,3 +44,10 @@ seeds:
     symbol_changes:
       +column_types:
         effective_date: date
+    corporate_action_overrides:
+      +column_types:
+        symbol: string
+        action_type: string
+        ex_date: string
+        adjustment_factor: string
+        note: string

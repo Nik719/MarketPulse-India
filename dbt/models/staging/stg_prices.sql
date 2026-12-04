@@ -31,12 +31,13 @@ equities as (
 ),
 
 symbol_changes as (
-    select old_symbol, new_symbol from {{ ref('symbol_changes') }}
+    select old_symbol, new_symbol from {{ ref('stg_symbol_changes') }}
 )
 
 select
     e.trade_date,
     coalesce(sc.new_symbol, e.source_symbol) as symbol,
+    coalesce(sc.new_symbol, e.source_symbol) as company_id,
     e.source_symbol,
     e.isin,
     e.series,

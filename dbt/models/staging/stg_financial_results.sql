@@ -5,7 +5,7 @@ with source as (
 ),
 
 symbol_changes as (
-    select old_symbol, new_symbol from {{ ref('symbol_changes') }}
+    select old_symbol, new_symbol from {{ ref('stg_symbol_changes') }}
 ),
 
 typed as (

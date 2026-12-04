@@ -20,11 +20,14 @@ sys.path.insert(0, str(ROOT))
 os.environ.setdefault("STORAGE_BACKEND", "local")
 os.environ.setdefault("WAREHOUSE_BACKEND", "duckdb")
 
+from extractors.corporate_actions import run as load_corporate_actions  # noqa: E402
 from extractors.financial_results import run as load_financials  # noqa: E402
 from extractors.nse_bhavcopy import load_day  # noqa: E402
+from extractors.raw_tables import ensure_all  # noqa: E402
 
 FIXTURES = ROOT / "tests" / "fixtures" / "bhavcopy"
 XBRL_FIXTURES = ROOT / "tests" / "fixtures" / "xbrl"
+ACTION_FIXTURES = ROOT / "tests" / "fixtures" / "corporate_actions"
 
 
 def date_from_name(name: str) -> dt.date:
@@ -47,6 +50,13 @@ def main() -> None:
         print(
             f"financials from {folder.name}: {summary['loaded']} loaded, {len(summary['rejected'])} rejected"
         )
+    # Pipeline 3: fixture NSE corporate-action and symbol-change CSVs
+    summary = load_corporate_actions(folder=ACTION_FIXTURES)
+    print(
+        f"corporate actions: {summary['loaded']} loaded {summary['by_type']}, "
+        f"{len(summary['rejected'])} rejected"
+    )
+    ensure_all()
 
 
 if __name__ == "__main__":

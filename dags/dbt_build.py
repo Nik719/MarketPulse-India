@@ -1,5 +1,6 @@
 """dbt_build: runs after any producer pipeline updates its raw asset.
 
+0. make sure every raw table exists (a pipeline that has not run yet has an empty one)
 1. dbt source freshness - warn or fail if a raw table is stale
 2. dbt build            - seeds, models, snapshots and tests in dependency order;
                           a failing test stops downstream models and fails the run
@@ -14,7 +15,7 @@ import pendulum
 from _common import DEFAULT_ARGS, PROJECT_DIR, notify_failure
 from airflow.providers.standard.operators.bash import BashOperator
 from airflow.sdk import dag
-from assets import RAW_FINANCIALS, RAW_PRICES
+from assets import RAW_CORPORATE_ACTIONS, RAW_FINANCIALS, RAW_PRICES
 
 DBT_DIR = os.path.join(PROJECT_DIR, "dbt")
 DBT_BIN = os.getenv("DBT_BIN", "dbt")
@@ -25,7 +26,9 @@ DBT_FLAGS = "--profiles-dir . --target ${DBT_TARGET:-prod}"
 @dag(
     dag_id="dbt_build",
     description="dbt source freshness + dbt build (models, snapshots, tests)",
-    schedule=(RAW_PRICES | RAW_FINANCIALS),  # runs when any producer updates its raw table
+    schedule=(
+        RAW_PRICES | RAW_FINANCIALS | RAW_CORPORATE_ACTIONS
+    ),  # runs when any producer updates its raw table
     start_date=pendulum.datetime(2023, 1, 1, tz="Asia/Kolkata"),
     catchup=False,
     max_active_runs=1,
@@ -33,6 +36,10 @@ DBT_FLAGS = "--profiles-dir . --target ${DBT_TARGET:-prod}"
     tags=["dbt", "transform"],
 )
 def dbt_build():
+    ensure_raw = BashOperator(
+        task_id="ensure_raw_tables",
+        bash_command=f"cd {PROJECT_DIR} && python -m extractors.raw_tables",
+    )
     freshness = BashOperator(
         task_id="source_freshness",
         bash_command=f"{DBT} source freshness {DBT_FLAGS}",
@@ -42,7 +49,7 @@ def dbt_build():
         bash_command=f"{DBT} build {DBT_FLAGS}",
         execution_timeout=dt.timedelta(minutes=45),
     )
-    freshness >> build
+    ensure_raw >> freshness >> build
 
 
 dbt_build()
