@@ -17,7 +17,7 @@
 | 1. Daily market prices | [pipeline-1-prices.md](pipeline-1-prices.md) | Built, tested on fixtures |
 | 2. Quarterly financials | [pipeline-2-financials.md](pipeline-2-financials.md) | Built, tested on fixtures |
 | 3. Corporate actions | [pipeline-3-corporate-actions.md](pipeline-3-corporate-actions.md) | Built |
-| 4. News and sentiment | [pipeline-4-news-sentiment.md](pipeline-4-news-sentiment.md) | Planned |
+| 4. News and sentiment | [pipeline-4-news-sentiment.md](pipeline-4-news-sentiment.md) | Built |
 | 5. Macro indicators | [pipeline-5-macro.md](pipeline-5-macro.md) | Planned |
 
 The original project spec is in `../Details`.

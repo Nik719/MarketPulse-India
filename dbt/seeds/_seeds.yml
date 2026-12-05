@@ -1,0 +1,26 @@
+version: 2
+
+seeds:
+  - name: company_aliases
+    description: Hand-written company aliases used by the news matcher (streaming/matching.py).
+    columns:
+      - name: symbol
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('nifty50_companies')
+                field: symbol
+      - name: alias
+        data_tests: [not_null]
+
+  - name: macro_series_catalog
+    description: Definition of every macro series (unit, frequency, allowed range, release lag).
+    columns:
+      - name: series_id
+        data_tests: [unique, not_null]
+      - name: frequency
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [D, EVENT, M, Q]

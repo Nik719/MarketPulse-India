@@ -1,0 +1,4 @@
+# Optional: FinBERT sentiment (SENTIMENT_MODEL=finbert). Large download; not needed for CI.
+-r requirements.txt
+transformers>=4.44
+torch>=2.3

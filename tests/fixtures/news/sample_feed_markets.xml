@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Sample markets feed (test fixture, invented headlines)</title>
+    <link>https://news.example.com/markets</link>
+    <item>
+      <title>Infosys shares surge after strong deal wins</title>
+      <link>https://news.example.com/markets/infosys-deal-wins-101?utm_source=rss&amp;from=mdr</link>
+      <description>&lt;p&gt;Infosys rallied as analysts upgrade the stock; TCS also gained.&lt;/p&gt;</description>
+      <pubDate>Mon, 02 Dec 2024 04:30:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Reliance Industries profit falls on weak refining margins</title>
+      <link>https://news.example.com/markets/reliance-profit-falls-102</link>
+      <description>Reliance faces pressure as refining margins decline.</description>
+      <pubDate>Mon, 02 Dec 2024 09:15:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>HDFC Bank loan growth beats estimates</title>
+      <link>https://news.example.com/markets/hdfc-bank-loan-growth-103</link>
+      <description>HDFC Bank reports robust growth; ICICI Bank also strong.</description>
+      <pubDate>Tue, 03 Dec 2024 05:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Zomato maker Eternal jumps to record high</title>
+      <link>https://news.example.com/markets/zomato-eternal-record-high-104</link>
+      <description>Zomato's parent Eternal Ltd rallied on strong quarterly growth.</description>
+      <pubDate>Tue, 03 Dec 2024 11:45:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>BSE shares tumble as regulator proposes curbs</title>
+      <link>https://news.example.com/markets/bse-shares-tumble-105</link>
+      <description>The exchange operator BSE fell sharply.</description>
+      <pubDate>Wed, 04 Dec 2024 03:30:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Sensex ends flat as investors await RBI policy</title>
+      <link>https://news.example.com/markets/sensex-flat-106</link>
+      <description>Broad market stays range bound.</description>
+      <pubDate>Wed, 04 Dec 2024 10:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Wipro warns of weak demand, cuts guidance</title>
+      <link>https://news.example.com/markets/wipro-warns-107</link>
+      <description>Wipro expects a slowdown in discretionary spending.</description>
+    </item>
+    <item>
+      <title></title>
+      <link>https://news.example.com/markets/no-title-108</link>
+    </item>
+  </channel>
+</rss>

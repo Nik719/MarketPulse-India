@@ -35,3 +35,33 @@ models:
               arguments:
                 to: ref('nifty_sectors')
                 field: sector_name
+
+  - name: stg_news_events
+    description: News articles, one row per article_id, with the IST publication date.
+    columns:
+      - name: article_id
+        data_tests: [unique, not_null]
+      - name: news_date
+        data_tests: [not_null]
+      - name: sentiment_score
+        data_tests: [not_null]
+
+  - name: stg_news_mentions
+    description: Company mentions per article with match confidence.
+    columns:
+      - name: mention_id
+        data_tests: [unique, not_null]
+      - name: article_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_news_events')
+                field: article_id
+      - name: company_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_nifty50_companies')
+                field: symbol

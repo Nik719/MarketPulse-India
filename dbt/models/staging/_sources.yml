@@ -39,6 +39,56 @@ sources:
               - accepted_values:
                   arguments:
                     values: [xbrl, pdf]
+      - name: news_events
+        description: >
+          One row per news article from the RSS feeds, scored for sentiment. Written by the
+          Kafka consumer (streaming/sentiment_consumer.py), keyed by article_id.
+        loaded_at_field: _loaded_at
+        columns:
+          - name: article_id
+            data_tests: [unique, not_null]
+          - name: url
+            data_tests: [unique, not_null]
+          - name: source
+            data_tests: [not_null]
+          - name: published_at
+            data_tests: [not_null]
+          - name: consumed_at
+            data_tests: [not_null]
+          - name: sentiment_label
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: [positive, neutral, negative]
+      - name: news_company_mentions
+        description: One row per article and company mention, with a match confidence (high or low).
+        columns:
+          - name: mention_id
+            data_tests: [unique, not_null]
+          - name: confidence
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: [high, low]
+      - name: macro_series
+        description: >
+          Long table of macro series (repo rate, USD/INR, CPI, IIP, GDP): one row per series,
+          period and base year per source file. Loaded by extractors/macro_sources.py.
+        loaded_at_field: _loaded_at
+        columns:
+          - name: file_sha256
+            data_tests: [not_null]
+          - name: series_id
+            data_tests: [not_null]
+          - name: obs_date
+            data_tests: [not_null]
+          - name: value
+            data_tests: [not_null]
+          - name: frequency
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: [D, EVENT, M, Q]
       - name: corporate_actions
         description: >
           One row per typed corporate action (dividend, split, bonus, demerger, rights,

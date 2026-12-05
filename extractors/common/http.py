@@ -55,6 +55,15 @@ def build_session(max_retries: int | None = None) -> requests.Session:
     return session
 
 
+def polite_session(user_agent: str = "MarketPulseIndia/0.1 (learning project)") -> requests.Session:
+    """Plain session with an honest User-Agent and the same retry policy, for sources that
+    publish data for programs (RBI, MoSPI, RSS). Never used to get around a block."""
+    session = build_session()
+    session.headers.clear()
+    session.headers.update({"User-Agent": user_agent, "Accept": "*/*"})
+    return session
+
+
 def nse_session() -> requests.Session:
     """Session primed with NSE cookies. Cookie warm-up failures are logged, not fatal."""
     session = build_session()

@@ -1,0 +1,7 @@
+series_id,description,unit,frequency,source,default_base_year,needs_base_year,min_value,max_value,publication_lag_days,max_staleness_days
+REPO_RATE,RBI policy repo rate (one row per change),percent,EVENT,RBI DBIE,,false,0,15,0,
+USDINR_REF,USD/INR reference rate,INR per USD,D,RBI DBIE / FBIL,,false,30,200,0,7
+CPI_YOY_COMBINED,CPI inflation all India combined year on year,percent,M,MoSPI,,true,-10,30,12,75
+CPI_INDEX_COMBINED,CPI general index all India combined,index,M,MoSPI,,true,0,1000,12,75
+IIP_YOY,Index of Industrial Production growth year on year,percent,M,MoSPI,,true,-60,60,28,75
+GDP_GROWTH_YOY,Real GDP growth year on year,percent,Q,MoSPI,,true,-30,30,60,150

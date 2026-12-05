@@ -13,12 +13,16 @@ from __future__ import annotations
 import logging
 import sys
 
-from extractors import corporate_actions, financial_results
+from extractors import corporate_actions, financial_results, macro_sources
 from extractors.common.warehouse import ensure_table
+from streaming import sentiment_consumer
 
 TABLES = [
     (financial_results.RAW_TABLE, financial_results.RAW_SCHEMA, ["symbol"]),
     (corporate_actions.RAW_TABLE, corporate_actions.RAW_SCHEMA, ["symbol"]),
+    (macro_sources.RAW_TABLE, macro_sources.RAW_SCHEMA, ["series_id"]),
+    (sentiment_consumer.EVENTS_TABLE, sentiment_consumer.EVENTS_SCHEMA, ["source"]),
+    (sentiment_consumer.MENTIONS_TABLE, sentiment_consumer.MENTIONS_SCHEMA, ["symbol"]),
 ]
 
 

@@ -22,12 +22,18 @@ os.environ.setdefault("WAREHOUSE_BACKEND", "duckdb")
 
 from extractors.corporate_actions import run as load_corporate_actions  # noqa: E402
 from extractors.financial_results import run as load_financials  # noqa: E402
+from extractors.macro_sources import run as load_macro  # noqa: E402
 from extractors.nse_bhavcopy import load_day  # noqa: E402
 from extractors.raw_tables import ensure_all  # noqa: E402
+from streaming import news_producer, sentiment_consumer  # noqa: E402
+from streaming.bus import MemoryBus  # noqa: E402
+from streaming.settings import StreamSettings  # noqa: E402
 
 FIXTURES = ROOT / "tests" / "fixtures" / "bhavcopy"
 XBRL_FIXTURES = ROOT / "tests" / "fixtures" / "xbrl"
 ACTION_FIXTURES = ROOT / "tests" / "fixtures" / "corporate_actions"
+NEWS_FIXTURES = ROOT / "tests" / "fixtures" / "news"
+MACRO_FIXTURES = ROOT / "tests" / "fixtures" / "macro"
 
 
 def date_from_name(name: str) -> dt.date:
@@ -56,6 +62,18 @@ def main() -> None:
         f"corporate actions: {summary['loaded']} loaded {summary['by_type']}, "
         f"{len(summary['rejected'])} rejected"
     )
+    # Pipeline 4: sample RSS files through the producer and consumer logic (in-memory bus, no broker)
+    bus = MemoryBus()
+    stream = StreamSettings(state_dir=ROOT / "data" / "state_fixture", batch_size=50, batch_seconds=0.01)
+    seen = stream.state_dir / "news_seen.json"
+    seen.unlink(missing_ok=True)
+    for feed in sorted(NEWS_FIXTURES.glob("*.xml")):
+        news_producer.publish_file(bus, feed, feed.stem, stream)
+    news = sentiment_consumer.run_consumer(bus, stream, once=True)
+    print(f"news: {news['loaded']} articles loaded in {news['batches']} batch(es)")
+    # Pipeline 5: macro series (repo rate real, the others synthetic; see tests/fixtures/macro/README.md)
+    macro = load_macro(folder=MACRO_FIXTURES)
+    print(f"macro: {macro['rows_loaded']} rows, series {macro['series']}, {len(macro['rejected'])} rejected")
     ensure_all()
 
 

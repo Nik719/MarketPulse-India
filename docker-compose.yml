@@ -1,5 +1,5 @@
 # MarketPulse India local platform: Airflow 3.1 (LocalExecutor) + Postgres metadata DB.
-# Kafka is added with Pipeline 4.
+# Pipeline 4 (Kafka news stream) runs only with:  docker compose --profile streaming up -d
 #
 #   copy .env.example .env        (then fill in GCP settings, or keep the local backends)
 #   docker compose up airflow-init
@@ -128,5 +128,59 @@ services:
       _AIRFLOW_WWW_USER_USERNAME: ${AIRFLOW_ADMIN_USER:-airflow}
       _AIRFLOW_WWW_USER_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:-airflow}
 
+  # ---- Pipeline 4: news stream (start with: docker compose --profile streaming up -d) ----
+  kafka:
+    image: apache/kafka:3.9.0
+    profiles: ["streaming"]
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:9094
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:9094
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    ports:
+      - "9094:9094"
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+
+  news-producer:
+    <<: *airflow-common
+    profiles: ["streaming"]
+    command: ["python", "-m", "streaming.news_producer", "run"]
+    environment:
+      <<: *airflow-common-env
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    depends_on:
+      kafka:
+        condition: service_healthy
+    restart: unless-stopped
+
+  sentiment-consumer:
+    <<: *airflow-common
+    profiles: ["streaming"]
+    command: ["python", "-m", "streaming.sentiment_consumer", "run"]
+    environment:
+      <<: *airflow-common-env
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    depends_on:
+      kafka:
+        condition: service_healthy
+    restart: unless-stopped
+
 volumes:
   postgres-db-volume:
+  kafka-data:

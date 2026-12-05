@@ -1,0 +1,114 @@
+version: 2
+
+models:
+  - name: fct_macro_indicators
+    description: >
+      Long table of macro series: one row per series, period and base year. available_from is
+      when the value could first be known.
+    columns:
+      - name: series_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('macro_series_catalog')
+                field: series_id
+      - name: obs_date
+        data_tests: [not_null]
+      - name: value
+        data_tests: [not_null]
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+              config:
+                # dim_date starts at calendar_start; older repo-rate changes are kept but have no calendar row
+                where: "obs_date >= '{{ var(\"calendar_start\") }}'"
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [series_id, obs_date, base_year]
+
+  - name: fct_macro_trading_day
+    description: >
+      Macro series aligned to trading days (latest value already published, carried forward while
+      fresh). days_stale = trade date minus the end of the observed period.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [trade_date, series_id]
+
+  - name: mart_rate_impact
+    description: >
+      Returns of Nifty 50 banks and NBFCs in the 5 trading days before and after each repo-rate
+      change (split-adjusted).
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [event_date, company_id]
+
+unit_tests:
+  - name: trading_day_alignment_has_no_lookahead_and_expires_stale_values
+    model: fct_macro_trading_day
+    given:
+      - input: ref('dim_date')
+        rows:
+          - {date_key: 20241202, date: 2024-12-02, is_trading_day: true}
+          - {date_key: 20241213, date: 2024-12-13, is_trading_day: true}
+          - {date_key: 20250301, date: 2025-03-01, is_trading_day: true}
+      - input: ref('fct_daily_prices')
+        rows:
+          - {trade_date: 2025-03-01}
+      - input: ref('fct_macro_indicators')
+        rows:
+          # October CPI: period ends 31 Oct, released 12 Nov
+          - {series_id: CPI, obs_date: 2024-10-01, period_end: 2024-10-31, available_from: 2024-11-12, value: 6.2, base_year: 2012, max_staleness_days: 75}
+          # November CPI: period ends 30 Nov, released 12 Dec (so NOT known on 2 Dec)
+          - {series_id: CPI, obs_date: 2024-11-01, period_end: 2024-11-30, available_from: 2024-12-12, value: 5.5, base_year: 2012, max_staleness_days: 75}
+          # repo rate: an event series without a staleness limit
+          - {series_id: REPO, obs_date: 2023-02-08, period_end: 2023-02-08, available_from: 2023-02-08, value: 6.5, base_year: null, max_staleness_days: null}
+    expect:
+      rows:
+        # 2 Dec: only October CPI is known (November CPI comes out on 12 Dec)
+        - {trade_date: 2024-12-02, series_id: CPI, value: 6.2, days_stale: 32}
+        - {trade_date: 2024-12-02, series_id: REPO, value: 6.5, days_stale: 663}
+        # 13 Dec: November CPI is now available
+        - {trade_date: 2024-12-13, series_id: CPI, value: 5.5, days_stale: 13}
+        - {trade_date: 2024-12-13, series_id: REPO, value: 6.5, days_stale: 674}
+        # 1 Mar 2025: CPI is 91 days past its period end (limit 75), so it is dropped; repo stays
+        - {trade_date: 2025-03-01, series_id: REPO, value: 6.5, days_stale: 752}
+
+  - name: rate_impact_measures_five_days_before_and_after
+    model: mart_rate_impact
+    given:
+      - input: ref('fct_macro_indicators')
+        rows:
+          - {series_id: REPO_RATE, obs_date: 2024-01-01, value: 6.50}
+          - {series_id: REPO_RATE, obs_date: 2024-01-10, value: 6.25}
+          - {series_id: REPO_RATE, obs_date: 2024-01-20, value: 6.25}
+      - input: ref('stg_nifty50_companies')
+        rows:
+          - {symbol: BANKX, sector: Financial Services, industry: Private Sector Bank}
+          - {symbol: ITCX, sector: FMCG, industry: Tobacco}
+      - input: ref('fct_adjusted_prices')
+        rows:
+          - {company_id: BANKX, trade_date: 2024-01-02, adj_close: 100}
+          - {company_id: BANKX, trade_date: 2024-01-03, adj_close: 100}
+          - {company_id: BANKX, trade_date: 2024-01-04, adj_close: 100}
+          - {company_id: BANKX, trade_date: 2024-01-05, adj_close: 100}
+          - {company_id: BANKX, trade_date: 2024-01-08, adj_close: 100}
+          - {company_id: BANKX, trade_date: 2024-01-09, adj_close: 125}
+          - {company_id: BANKX, trade_date: 2024-01-10, adj_close: 126}
+          - {company_id: BANKX, trade_date: 2024-01-11, adj_close: 127}
+          - {company_id: BANKX, trade_date: 2024-01-12, adj_close: 128}
+          - {company_id: BANKX, trade_date: 2024-01-15, adj_close: 129}
+          - {company_id: BANKX, trade_date: 2024-01-16, adj_close: 187.5}
+          - {company_id: ITCX, trade_date: 2024-01-10, adj_close: 5}
+    expect:
+      rows:
+        # Day 0 = 10 Jan (the cut). Day -1 = 9 Jan (125), day -6 = 2 Jan (100): +25% before.
+        # Day +4 = 16 Jan (187.5) vs day -1 (125): +50% after. ITCX is not a lender.
+        - {event_date: 2024-01-10, company_id: BANKX, direction: cut, change_bps: -25, first_trading_day: 2024-01-10, return_5d_before: 0.25, return_5d_after: 0.5}

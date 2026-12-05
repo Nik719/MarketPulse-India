@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Second sample feed (test fixture, invented headlines)</title>
+    <link>https://business.example.com/</link>
+    <item>
+      <title>Infosys shares surge after strong deal wins</title>
+      <link>http://www.news.example.com/markets/infosys-deal-wins-101/?ref=twitter</link>
+      <description>Same story as the first feed, linked with tracking parameters.</description>
+      <pubDate>Mon, 02 Dec 2024 04:30:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>L&amp;T wins large order; Larsen &amp; Toubro stock rallies</title>
+      <link>https://business.example.com/news/lt-large-order-201</link>
+      <description>Infrastructure major gains on order inflows.</description>
+      <pubDate>Wed, 04 Dec 2024 06:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Eternal moments: how markets reacted this week</title>
+      <link>https://business.example.com/news/weekly-wrap-202</link>
+      <description>A wrap of the week.</description>
+      <pubDate>Wed, 04 Dec 2024 12:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

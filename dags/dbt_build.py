@@ -15,7 +15,7 @@ import pendulum
 from _common import DEFAULT_ARGS, PROJECT_DIR, notify_failure
 from airflow.providers.standard.operators.bash import BashOperator
 from airflow.sdk import dag
-from assets import RAW_CORPORATE_ACTIONS, RAW_FINANCIALS, RAW_PRICES
+from assets import RAW_CORPORATE_ACTIONS, RAW_FINANCIALS, RAW_MACRO, RAW_NEWS, RAW_PRICES
 
 DBT_DIR = os.path.join(PROJECT_DIR, "dbt")
 DBT_BIN = os.getenv("DBT_BIN", "dbt")
@@ -26,9 +26,8 @@ DBT_FLAGS = "--profiles-dir . --target ${DBT_TARGET:-prod}"
 @dag(
     dag_id="dbt_build",
     description="dbt source freshness + dbt build (models, snapshots, tests)",
-    schedule=(
-        RAW_PRICES | RAW_FINANCIALS | RAW_CORPORATE_ACTIONS
-    ),  # runs when any producer updates its raw table
+    # runs when any producer updates its raw table
+    schedule=(RAW_PRICES | RAW_FINANCIALS | RAW_CORPORATE_ACTIONS | RAW_NEWS | RAW_MACRO),
     start_date=pendulum.datetime(2023, 1, 1, tz="Asia/Kolkata"),
     catchup=False,
     max_active_runs=1,

@@ -17,7 +17,15 @@ def test_dags_import_without_errors():
 
     bag = DagBag(dag_folder=str(DAG_DIR), include_examples=False)
     assert bag.import_errors == {}
-    assert {"prices_daily", "financials_quarterly", "corporate_actions", "dbt_build"} <= set(bag.dag_ids)
+    expected = {
+        "prices_daily",
+        "financials_quarterly",
+        "corporate_actions",
+        "news_sentiment_refresh",
+        "macro_indicators",
+        "dbt_build",
+    }
+    assert expected <= set(bag.dag_ids)
 
 
 def test_prices_daily_has_retries_and_catchup():
